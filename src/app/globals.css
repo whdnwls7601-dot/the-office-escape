@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1a1d21;
+  --foreground: #e8e8e8;
+  --muted: #9b9b9b;
+  --sidebar: #121416;
+  --surface: #222529;
+  --surface-elevated: #2a2d31;
+  --surface-hover: #32353a;
+  --border: #363a40;
+  --accent: #4a9eff;
+  --accent-hover: #3b8de6;
+  --success: #2eb67d;
+  --danger: #e01e5a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+kbd {
+  font-family: var(--font-mono), monospace;
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-bar-grow {
+  animation: bar-grow 0.7s ease-out forwards;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
