@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const adsenseVerification =
+  process.env.NEXT_PUBLIC_ADSENSE_VERIFICATION ?? "";
+
 export const metadata: Metadata = {
   title: {
     default: SITE_NAME,
@@ -32,6 +35,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
   },
+  ...(adsenseVerification
+    ? {
+        other: {
+          "google-adsense-account": adsenseVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
