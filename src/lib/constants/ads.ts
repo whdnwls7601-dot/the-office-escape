@@ -1,7 +1,9 @@
+export const ADSENSE_PUBLISHER_ID = "ca-pub-8034789317420990";
+
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ??
   process.env.ADSENSE_PUBLISHER_ID ??
-  "";
+  ADSENSE_PUBLISHER_ID;
 
 export const AD_SLOTS = {
   leaderboard: process.env.NEXT_PUBLIC_ADSENSE_SLOT_LEADERBOARD ?? "",

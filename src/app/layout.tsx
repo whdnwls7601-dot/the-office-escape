@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 const adsenseVerification =
-  process.env.NEXT_PUBLIC_ADSENSE_VERIFICATION ?? "";
+  process.env.NEXT_PUBLIC_ADSENSE_VERIFICATION ?? "ca-pub-8034789317420990";
 
 export const metadata: Metadata = {
   title: {
