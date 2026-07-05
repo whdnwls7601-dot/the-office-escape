@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { PanicModeProvider } from "@/contexts/PanicModeContext";
+import { SITE_NAME, SITE_URL } from "@/lib/constants/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,9 +17,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Office Escape",
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "A productivity suite for corporate survivors — dilemmas, tone translation, and incognito breaks.",
+    "A productivity suite for corporate survivors — office dilemmas, corporate email tone translator, mini-games, and workplace survival guides.",
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    title: SITE_NAME,
+    description:
+      "Workplace dilemmas, email tone translation, and incognito mini-games for corporate workers.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -32,6 +46,7 @@ export default function RootLayout({
       >
         <AdSenseScript />
         <PanicModeProvider>{children}</PanicModeProvider>
+        <CookieConsent />
       </body>
     </html>
   );

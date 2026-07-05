@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import type { NavItemId } from "@/lib/types";
 import { NAV_ITEMS } from "@/lib/constants/navigation";
+import { LEGAL_LINKS } from "@/lib/constants/site";
 import { AdSlot } from "@/components/ads/AdSlot";
 
 interface SidebarProps {
@@ -80,6 +82,22 @@ export function Sidebar({
         </nav>
 
         <div className="space-y-3 border-t border-border p-4">
+          <p className="px-1 text-xs font-medium uppercase tracking-wider text-muted">
+            More
+          </p>
+          <div className="space-y-1">
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={onClose}
+                className="block rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
           <AdSlot slotKey="sidebar" format="sidebar" className="hidden lg:block" />
 
           <div className="rounded-lg bg-surface-elevated px-3 py-2.5">

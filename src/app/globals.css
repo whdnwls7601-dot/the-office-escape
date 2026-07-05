@@ -56,15 +56,23 @@ kbd {
   animation: bar-grow 0.7s ease-out forwards;
 }
 
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
+.prose-site h2 {
+  margin-top: 1.5rem;
+}
+
+.prose-site a {
+  color: var(--accent);
+}
+
+.prose-site a:hover {
+  text-decoration: underline;
+}
+
+.prose-site ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-site strong {
+  color: var(--foreground);
 }
